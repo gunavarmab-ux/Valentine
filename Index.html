@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 1s ease;
+}
+
+#slide1 {
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    color: white;
+    z-index: 2;
+}
+
+#slide2 {
+    background: radial-gradient(circle, #ff4d88, #b30059);
+    color: white;
+    transform: translateX(100%);
+    z-index: 1;
+}
+
+/* ---------- BUTTONS ---------- */
+.buttons {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    background: #ff3366;
+    color: white;
+    left: 40px;
+    top: 50px;
+}
+
+#noBtn {
+    background: #888;
+    color: white;
+    left: 170px;
+    top: 50px;
+}
+
+/* ---------- HEART FLOAT ---------- */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 28px;
+    animation: float 6s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* ---------- HEART BURST ---------- */
+.burst {
+    position: fixed;
+    font-size: 30px;
+    animation: burst 1s ease-out forwards;
+}
+
+@keyframes burst {
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ---------- CONFETTI ---------- */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ---------- TYPEWRITER ---------- */
+#typedText {
+    font-size: 32px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide" id="slide1">
+    <h1>💖 Ahhh Loveeeee 💕<br>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💞</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+
+    <p>No means <b>YES</b> 😌<br>Yes also means <b>YES</b> 😍</p>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <h1 id="typedText"></h1>
+</div>
+
+<!-- MUSIC -->
+<audio id="song" src="https://drive.google.com/uc?export=download&id=16BGvkN7dwdzF2Slcg2dPfabGY4rwh1c-"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const slide1 = document.getElementById("slide1");
+const slide2 = document.getElementById("slide2");
+const typedText = document.getElementById("typedText");
+const song = document.getElementById("song");
+
+song.volume = 0.8;
+
+/* NO button逃跑 */
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 220 + "px";
+    noBtn.style.top = Math.random() * 100 + "px";
+});
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+    song.play();
+    heartBurst();
+    confettiBlast();
+
+    setTimeout(() => {
+        slide1.style.transform = "translateX(-100%)";
+        slide2.style.transform = "translateX(0)";
+        typeText("Yayy!! I love you 💕");
+    }, 600);
+});
+
+/* FLOATING HEARTS */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 300);
+
+/* HEART BURST */
+function heartBurst() {
+    for (let i = 0; i < 25; i++) {
+        const b = document.createElement("div");
+        b.className = "burst";
+        b.innerHTML = "❤️";
+        b.style.left = "50vw";
+        b.style.top = "50vh";
+        b.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+        b.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 1000);
+    }
+}
+
+/* CONFETTI */
+function confettiBlast() {
+    for (let i = 0; i < 80; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+/* TYPEWRITER */
+function typeText(text) {
+    let i = 0;
+    typedText.innerHTML = "";
+    const interval = setInterval(() => {
+        typedText.innerHTML += text.charAt(i);
+        i++;
+        if (i === text.length) clearInterval(interval);
+    }, 100);
+}
+</script>
+
+</body>
+</html>
